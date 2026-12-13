@@ -55,8 +55,9 @@ Invalid parameters or failed density evaluations return `(None, None)`.
 
 `7-maximization.py` defines `maximization(X, g)` for the GMM maximization
 step. It returns updated priors, weighted means, and weighted covariance
-matrices using one loop over clusters. Invalid posterior probabilities
-or clusters with zero total probability return `(None, None, None)`.
+matrices using one loop over clusters. Weights must sum to one for each
+data point. Invalid inputs or clusters with zero total weight return
+`(None, None, None)`.
 
 ## 8. Expectation Maximization
 

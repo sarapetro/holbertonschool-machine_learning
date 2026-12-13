@@ -18,11 +18,10 @@ def maximization(X, g):
         return None, None, None
     try:
         if not (np.isfinite(X).all() and np.isfinite(g).all()
-                and np.all(g >= 0) and np.all(g <= 1)
                 and np.allclose(g.sum(axis=0), 1)):
             return None, None, None
         mass = g.sum(axis=1)
-        if np.any(mass <= 0):
+        if np.any(mass == 0):
             return None, None, None
         pi = mass / n
         m = (g @ X) / mass[:, None]
